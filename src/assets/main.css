@@ -23,6 +23,7 @@
   --brass: #9C7A41;        /* refined heritage accent */
   --brass-2: #B9954F;      /* brass hover / highlight */
   --ember: #B5522C;        /* warm terracotta — active audio only */
+  --rust: #8A3818;         /* brand rust: the snowflake and the brick on paper */
 
   /* ---- Semantic ------------------------------------------ */
   --bg: var(--paper);
@@ -31,8 +32,10 @@
   --text-mute: var(--ink-3);
 
   /* ---- Typography ---------------------------------------- */
-  --font-display: 'Fraunces', 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  /* Instrument Serif has one light weight: it carries years and titles by size alone, never by bold. */
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-label: var(--font-sans);
 
   /* Fluid type scale */
   --fs-mega: clamp(3.4rem, 11vw, 8rem);
@@ -88,6 +91,8 @@ html {
   text-rendering: optimizeLegibility;
   font-size: 16px;
   scroll-behavior: smooth;
+  /* the opening locks scrolling; keeping the scrollbar's room means the page does not shift when it unlocks */
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -182,7 +187,7 @@ img {
 /* Index numeral, e.g. 01 / 03 — the catalog signature */
 .numeral {
   font-family: var(--font-display);
-  font-weight: 300;
+  font-weight: 400;
   font-variant-numeric: lining-nums;
   letter-spacing: 0;
   color: var(--brass);
@@ -221,6 +226,28 @@ img {
   background: var(--brass);
   border-color: var(--brass);
   color: #fff;
+}
+
+/* A photograph as a one-ink print: rust on paper until --print-ink is set to 0,
+   when it develops into full color. Also keeps the small source photos crisp. */
+.print { position: relative; overflow: hidden; background: var(--paper-2); border-radius: var(--radius); }
+.print img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  filter: grayscale(var(--print-ink, 1)) contrast(calc(1 + var(--print-ink, 1) * 0.15));
+  transition: filter var(--t-slow);
+}
+.print::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--rust);
+  mix-blend-mode: screen;
+  opacity: var(--print-ink, 1);
+  pointer-events: none;
+  transition: opacity var(--t-slow);
 }
 
 .sr-only {

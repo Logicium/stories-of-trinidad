@@ -141,7 +141,7 @@ const goToImage = (index: number) => {
 }
 .hero-name {
   font-weight: 400;
-  font-style: italic;
+  font-style: normal;
   font-size: clamp(2.6rem, 8vw, 6rem);
   line-height: 0.95;
   letter-spacing: -0.02em;

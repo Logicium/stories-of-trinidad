@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { opening } from '@/composables/useOpening'
 import { content } from '@/data/site'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -26,7 +27,7 @@ const goBack = () => router.push({ name: 'home' })
 </script>
 
 <template>
-  <header class="site-header" :class="{ scrolled, detail: isDetail, 'over-hero': overHero }">
+  <header class="site-header" :class="{ scrolled, detail: isDetail, 'over-hero': overHero, veiled: opening.playing }">
     <div class="bar">
       <!-- Left: back on detail, else a quiet locale tag -->
       <div class="bar-left">
@@ -101,9 +102,10 @@ const goBack = () => router.push({ name: 'home' })
   left: 0;
   right: 0;
   z-index: 100;
-  transition: background var(--t), backdrop-filter var(--t), border-color var(--t);
+  transition: background var(--t), backdrop-filter var(--t), border-color var(--t), opacity 1800ms var(--ease-out);
   border-bottom: 1px solid transparent;
 }
+.site-header.veiled { opacity: 0; pointer-events: none; transition: none; }
 .site-header.scrolled {
   background: color-mix(in srgb, var(--paper) 82%, transparent);
   backdrop-filter: saturate(1.1) blur(14px);
@@ -141,7 +143,7 @@ const goBack = () => router.push({ name: 'home' })
   width: 26px;
   height: 26px;
   margin-bottom: 6px;
-  color: #8A3818; /* brand rust; one color per mark */
+  color: var(--rust); /* one color per mark */
   transition: color var(--t-fast);
 }
 .wm-line {
@@ -155,7 +157,7 @@ const goBack = () => router.push({ name: 'home' })
 }
 .wm-mark {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 400;
   font-size: 1.32rem;
   letter-spacing: 0.01em;
   color: var(--ink);
@@ -283,7 +285,7 @@ const goBack = () => router.push({ name: 'home' })
 .overlay-leave-to .scan-card { transform: translateY(8px); opacity: 0; }
 
 @media (max-width: 560px) {
-  .back span, .scan span { display: none; }
+  .back span, .scan span, .locale { display: none; }
   .scan { padding: 0.6em; }
   .wm-line { font-size: 0.55rem; letter-spacing: 0.28em; }
   .wm-mark { font-size: 1.12rem; }

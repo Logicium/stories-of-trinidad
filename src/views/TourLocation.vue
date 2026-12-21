@@ -1,18 +1,18 @@
 <script setup lang="ts">
-import { computed, onMounted, watch, ref } from 'vue'
+import { computed, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useLocationsStore } from '@/stores/locations'
 import ImageSlideshow from '@/components/ImageSlideshow.vue'
-import AudioPlayer from '@/components/AudioPlayer.vue'
 import TranscriptSection from '@/components/TranscriptSection.vue'
 import NearbyLocations from '@/components/NearbyLocations.vue'
-import { MapPin, Clock } from 'lucide-vue-next'
+import { MapPin, Clock, Play, Pause } from 'lucide-vue-next'
+import { listen, toggleListen, cueListen, uncueListen } from '@/composables/useListen'
+import { content } from '@/data/site'
 import { useSeoData } from '@/seo'
 
 const route = useRoute()
 const router = useRouter()
 const locationsStore = useLocationsStore()
-const captionsEnabled = ref(false)
 
 const location = computed(() => locationsStore.currentLocation)
 // title, description, share image and the stop's TouristAttraction follow the current stop
@@ -29,10 +29,6 @@ const stopIndex = computed(() => {
 const stopTotal = computed(() => locationsStore.locations.length)
 const pad = (n: number) => String(n).padStart(2, '0')
 
-const handleCaptionsToggle = (enabled: boolean) => {
-  captionsEnabled.value = enabled
-}
-
 const loadLocation = () => {
   const locationId = parseInt(route.params.id as string)
   if (!isNaN(locationId)) {
@@ -40,7 +36,11 @@ const loadLocation = () => {
   }
 }
 
+const playingHere = computed(() => listen.playing && listen.stop?.id === location.value?.id)
+
 onMounted(loadLocation)
+watch(location, (stop) => stop && cueListen(stop), { immediate: true })
+onUnmounted(uncueListen)
 watch(() => route.params.id, () => {
   loadLocation()
   window.scrollTo({ top: 0 })
@@ -74,10 +74,13 @@ watch(() => route.params.id, () => {
           </div>
         </div>
 
-        <TranscriptSection
-          :text="location.transcript"
-          :auto-expand="captionsEnabled"
-        />
+        <button class="btn btn--solid story-play" @click="toggleListen(location)">
+          <Pause v-if="playingHere" :size="16" :stroke-width="1.8" />
+          <Play v-else :size="16" :stroke-width="1.8" />
+          {{ playingHere ? content.story.pause : content.story.play }}
+        </button>
+
+        <TranscriptSection :text="location.transcript" />
       </div>
     </article>
 
@@ -85,14 +88,6 @@ watch(() => route.params.id, () => {
       :locations="nearbyLocations"
       :current-location-name="location.name"
       :current-location="location.coordinates"
-    />
-
-    <!-- Sticky audio dock -->
-    <AudioPlayer
-      :audio-url="location.audioUrl"
-      :title="location.name"
-      :subtitle="`Stop ${pad(stopIndex)} of ${pad(stopTotal)} · ${location.duration || 'Audio tour'}`"
-      @toggle-captions="handleCaptionsToggle"
     />
   </div>
 
@@ -106,7 +101,7 @@ watch(() => route.params.id, () => {
 .tour {
   min-height: 100vh;
   background: var(--paper);
-  padding-bottom: 7.5rem; /* room for the sticky audio dock */
+  padding-bottom: 7.5rem; /* room for the listening bar */
 }
 
 .story {
@@ -127,6 +122,7 @@ watch(() => route.params.id, () => {
   margin-bottom: var(--sp-5);
   border-bottom: 1px solid var(--line);
 }
+.story-play { margin-bottom: var(--sp-5); }
 .placard-num {
   font-size: clamp(2.75rem, 8vw, 4rem);
   line-height: 0.85;

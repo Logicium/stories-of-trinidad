@@ -146,13 +146,13 @@ const navigateToLocation = (id: number) => {
 .explore-overlay .eyebrow { margin-bottom: 0.9rem; }
 .explore-title {
   font-size: var(--fs-display);
-  font-style: italic;
+  font-style: normal;
   font-weight: 300;
   margin-bottom: 0.9rem;
 }
 .explore-sub {
   font-family: var(--font-display);
-  font-weight: 300;
+  font-weight: 400;
   font-size: var(--fs-lead);
   line-height: 1.45;
   color: var(--ink-2);

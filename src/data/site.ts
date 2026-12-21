@@ -26,30 +26,32 @@ export const content = reactive({
     wordmarkName: 'Trinidad',
   },
 
+  story: {
+    play: 'Play the story',
+    pause: 'Pause',
+  },
+
   hero: {
-    kicker: 'Self-guided audio walking tour',
     titleLine: 'Stories of',
     titleEmph: 'Trinidad',
-    lead: 'Stand where the history happened. We’ll plot a walking loop from where you are and let each historic building tell its own story.',
-    /* the label changes once the browser has given us a position */
-    ctaStart: 'Begin the tour',
-    ctaNearest: 'Start nearest stop',
-    keyLabelStart: 'Start of the loop',
-    keyLabelNearest: 'Nearest stops',
-    allStopsLabel: 'All',
-    walkMinutes: '~15',
-    walkLabel: 'Min Walk',
-    stopsLabel: 'Stops',
-    estLabel: 'Est.',
-    estYear: '1862',
+    lead: 'A self-guided audio walking tour of historic downtown Trinidad, Colorado. Forty-two buildings tell their own stories. Press play on any of them, here or on the street.',
+    start: 'Start the walk',
+    soundOn: 'Sound on',
+    soundOff: 'Sound off',
+  },
+
+  walk: {
+    title: 'The walk',
+  },
+
+  nearby: {
+    title: 'Share your location and the walk starts where you stand.',
+    locate: 'Use my location',
   },
 
   index: {
-    title: 'The Stops',
-    subStart: 'Begin at the heart of downtown, then explore the rest by district.',
-    subNearest: 'Start with the stops nearest you, then explore the rest by district.',
-    moreEyebrow: 'The full route',
-    moreTitle: 'More to explore',
+    title: 'Every stop on the walk',
+    all: 'All streets',
   },
 
   footer: {

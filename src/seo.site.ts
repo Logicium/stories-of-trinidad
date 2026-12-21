@@ -13,7 +13,7 @@ export const site: SiteConfig = {
   // Google Search Console ownership tag (home page only). Managed by the studio.
   verification: { google: 'NkWLQ-lvWc-VLcKYKy0c8TugoEv1Eb8dC45pkYf5VmQ' },
   name: 'Stories of Trinidad',
-  tagline: 'Self-guided audio heritage tour',
+  tagline: 'Audio walking tour of Trinidad, Colorado',
   description:
     'A self-guided audio walking tour of historic downtown Trinidad, Colorado: 42 stops, each with photographs, a narrated story and a full transcript.',
   lang: 'en',

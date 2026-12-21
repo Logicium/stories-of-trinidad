@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
+import { ref, computed } from 'vue'
 import { Plus } from 'lucide-vue-next'
 
 interface Props {
   text: string
-  autoExpand?: boolean
 }
 const props = defineProps<Props>()
 
@@ -17,13 +16,6 @@ const paragraphs = computed(() => props.text.split('\n\n').filter((p) => p.trim(
 // hero already) — surface it as a quiet lead, and read the rest as the story.
 const lead = computed(() => paragraphs.value[0] ?? '')
 const body = computed(() => paragraphs.value.slice(1))
-
-watch(
-  () => props.autoExpand,
-  (v) => {
-    if (v !== undefined) isExpanded.value = v
-  },
-)
 
 const toggleExpanded = () => {
   isExpanded.value = !isExpanded.value
@@ -70,8 +62,8 @@ const toggleExpanded = () => {
 .t-head .eyebrow { display: block; margin-bottom: 1rem; }
 .t-lead {
   font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 300;
+  font-style: normal;
+  font-weight: 400;
   font-size: clamp(1.4rem, 3vw, 1.9rem);
   line-height: 1.35;
   color: var(--ink);

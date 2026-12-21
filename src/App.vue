@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { RouterView, useRoute } from 'vue-router'
 import SiteHeader from '@/components/SiteHeader.vue'
+import ListenBar from '@/components/ListenBar.vue'
 
 const route = useRoute()
 </script>
@@ -13,11 +14,12 @@ const route = useRoute()
         <component :is="Component" :key="route.fullPath" />
       </transition>
     </RouterView>
+    <ListenBar />
   </div>
 </template>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;500;600&display=swap');
 @import './assets/main.css';
 
 #app {

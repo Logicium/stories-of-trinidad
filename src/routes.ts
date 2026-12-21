@@ -88,7 +88,7 @@ export const publicRoutes: RouteRecordRaw[] = [
     meta: {
       seo: {
         description:
-          'Walk historic downtown Trinidad, Colorado with a self-guided audio tour: 42 stops from the Columbian Hotel to the Fox Theatre, each with its story and photographs.',
+          'Stories of Trinidad is a self-guided audio walking tour of historic downtown Trinidad, Colorado: 42 stops, each with a narrated story and photographs.',
         schema: ({ site, path }) => [
           compact({
             '@type': 'TouristTrip',
@@ -107,7 +107,7 @@ export const publicRoutes: RouteRecordRaw[] = [
           ),
         ],
         body: () =>
-          `<main><p>${esc(content.hero.kicker)} · ${esc(content.header.locale)}</p><h1>${esc(content.hero.titleLine)} ${esc(content.hero.titleEmph)}</h1><p>${esc(content.hero.lead)}</p><p>${locationsData.length} stops · ${esc(content.hero.walkMinutes)} min walk · Est. ${esc(content.hero.estYear)}</p><h2>${esc(content.index.title)}</h2><p>${esc(content.index.subStart)}</p><ol>${locationsData.map((l) => `<li><a href="${stopPath(l)}">${esc(l.name)}</a>, ${esc(l.description)}${l.era ? ` (${esc(l.era)})` : ''}${l.teaser ? `: ${esc(l.teaser)}` : ''}</li>`).join('')}</ol><p>${esc(content.footer.noteLead)} ${esc(content.footer.noteTrail)}</p><p>${esc(content.footer.attributionLead)} <em>${esc(content.footer.attributionWork)}</em> ${esc(content.footer.attributionTrail)} <a href="${esc(content.footer.attributionLinkUrl)}">${esc(content.footer.attributionLinkLabel)}</a>.</p></main>`,
+          `<main><h1>${esc(content.hero.titleLine)} ${esc(content.hero.titleEmph)}</h1><p>${esc(content.hero.lead)}</p><h2>${esc(content.index.title)}</h2><ol>${locationsData.map((l) => `<li><a href="${stopPath(l)}">${esc(l.name)}</a>, ${esc(l.description)}${l.era ? ` (${esc(l.era)})` : ''}${l.teaser ? `: ${esc(l.teaser)}` : ''}</li>`).join('')}</ol><p>${esc(content.footer.noteLead)} ${esc(content.footer.noteTrail)}</p><p>${esc(content.footer.attributionLead)} <em>${esc(content.footer.attributionWork)}</em> ${esc(content.footer.attributionTrail)} <a href="${esc(content.footer.attributionLinkUrl)}">${esc(content.footer.attributionLinkLabel)}</a>.</p></main>`,
       },
     },
   },
